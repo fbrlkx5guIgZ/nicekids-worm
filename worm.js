@@ -16,6 +16,7 @@ https.globalAgent = new https.Agent({
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
+    port: 31011,
     password: process.env.DB_PASSWORD,
     database: 'compass_kids'
 })
@@ -40,8 +41,8 @@ const LessonBook = 'Vapp/Lesson/getLessonBook'
 const BookSource = 'Vapp/Book/getBookSource'
 
 const sessionid = 75399
-const user_list = [56150, 23305, 55311, 29329]
-// const user_list = [56150]
+// const user_list = [56150, 23305, 55311, 29329]
+const user_list = [55581]
 
 const resolveUrl = (url, base) => {
     try {
@@ -62,7 +63,7 @@ async function downloadResource(source, base, maxRetries = 3) {
         try {
             const response = await axios.get(absoluteURL, { responseType: 'arraybuffer' });
             const relativePath = absoluteURL.pathname
-            const outputPath = path.resolve(relativePath);
+            const outputPath = path.join(relativePath);
 
             // Ensure the directory exists
             fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -162,7 +163,7 @@ const fetch_datalist = async (url, args) => { //包含 insert 以及 BookSource 
     const userid = args.userid
 
     // const table = url.split('/').join('_')
-    const table = url.split('/').join('_').replace('StartLessonList', 'EndLessonList')
+    const table = url.split('/').join('_').replace('StartLessonList', 'EndLessonList').toLowerCase()
 
     try {
         await db.query('SELECT * FROM ' + table + ' limit 0')
@@ -183,6 +184,11 @@ const fetch_datalist = async (url, args) => { //包含 insert 以及 BookSource 
                     console.log(`${data.lessonid} locked`)
                     continue
                 }
+                if (data.lock) {
+                    console.log(`${data.lessonid} locked`)
+                    continue
+                }
+                if (!data.lessonname.match(/G1B-39/)) continue
                 for (const key of Object.keys(data)) {
                     if (typeof data[key] == 'object' && json[key] != null) {
                         data[key] = JSON.stringify(data[key])
@@ -242,7 +248,7 @@ const fetch_datalist = async (url, args) => { //包含 insert 以及 BookSource 
 }
 
 const fetch_resource = async (url, args, id, method = 'GET', path = '', pre_func) => { //提取数据 包含 insert
-    const table = url.split('/').join('_')
+    const table = url.split('/').join('_').toLowerCase()
 
     try {
         await db.query('SELECT * FROM ' + table + ' limit 0')
