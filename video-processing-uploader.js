@@ -3,6 +3,9 @@ const path = require('path');
 const ffmpeg = require('fluent-ffmpeg');
 const COS = require('cos-nodejs-sdk-v5');
 
+ffmpeg.setFfmpegPath(path.resolve('worm/ffmpeg/ffmpeg'));
+ffmpeg.setFfprobePath(path.resolve('worm/ffmpeg/ffprobe'));
+
 const cos = new COS({
   SecretId: process.env.TENCENT_COS_SECRET_ID,
   SecretKey: process.env.TENCENT_COS_SECRET_KEY,
@@ -11,8 +14,8 @@ const cos = new COS({
 const bucketName = 'lqxeln8v8bow-1314265802';
 const region = 'ap-nanjing';
 
-const videoFolder = './sideload/__files';
-// const videoFolder = './_static/';
+// const videoFolder = './sideload/__files';
+const videoFolder = './static/';
 
 // 获取视频的长和宽
 function getVideoSize(filePath) {
@@ -86,7 +89,8 @@ async function processVideo(fileName) {
 
   if (width > height) {
     console.log(`Uploading '${fileName}' directly to the storage bucket.`);
-    await uploadToCOS(fileName, filePath);
+    if (!fileName.match('.')) await uploadToCOS(fileName + '.mp4', filePath);
+    else await uploadToCOS(fileName, filePath);
   } else {
     console.log(`Processing and uploading '${fileName}'.`);
     const tempFilePath = filePath + '.temp.mp4';
@@ -102,7 +106,7 @@ async function processVideo(fileName) {
 async function processVideos() {
   const videoFiles = fs.readdirSync(videoFolder).filter((file) => {
     const extname = path.extname(file).toLowerCase();
-    return extname === '.mp4' || extname === '.mov' || extname === ''; // 根据需要修改支持的视频格式
+    return extname === '.mp4' || extname === '.mov' || extname == ''; // 根据需要修改支持的视频格式
   });
 
   for (const fileName of videoFiles) {
