@@ -1,33 +1,35 @@
-import fs from 'fs'
-import mysql from 'mysql2/promise'
-import _ from 'lodash'
+const fs = require('fs');
+const mysql = require('mysql2/promise');
 
-const getendlessonlist = 'vapp_lesson_getendlessonlist'
-const getprereviewresource = 'vapp_prereview_getprereviewresource'
+const configFile = fs.readFileSync('config.json');
+const configJson = JSON.parse(configFile);
+const [host, user, password, database] = [configJson.mysql.host, configJson.mysql.user, configJson.mysql.password, configJson.mysql.database];
 
 const db = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: 'compass_kids'
-})
+    host,
+    user,
+    password,
+    database
+});
+(async function () {
+    const [json] = await db.query('SELECT * FROM vapp_lesson_getendlessonlist left join vapp_prereview_getprereviewresource on lessonid=cast(id/10 as unsigned) where lessonname like "k3%" order by lessonno+0 desc;')
+    const stream = fs.createWriteStream('video_K3_series.txt', 'utf-8')
 
-const code = 'admin'
-const list_raw = []
-const list_new = []
-const json = (await db.query('SELECT * FROM compass_kids.vapp_lesson_getendlessonlist left join _vapp_prereview_getprereviewresource on lessonid=cast(id/10 as unsigned) where lessonname like "k3%" order by lessonno+0 desc;'))[0]
-const stream = fs.createWriteStream('video_K3_series.txt', 'utf-8')
-for (const item of json) {
-    // stream.write('\n' + item.lessonname)
-    let partList = JSON.parse(item.partList) || [{}]
-    for (const part of partList) {
-        stream.write(part.url ? '\n' + part.url : '')
-        console.log(part.url)
-        part.url
+    for (const item of json) {
+        // stream.write('\n' + item.lessonname)
+        let partList = [];
+        try { partList = JSON.parse(item.partList); } catch (error) { }
+        for (const part of partList) {
+            try {
+                stream.write(part.url ? '\n' + part.url : '')
+                console.log(part.url)
+
+                const part = partList[1]
+                stream.write(part.url ? '\n' + part.url : '')
+            } catch (error) { }
+        }
     }
 
-    const part = partList[1]
-    stream.write(part.url ? '\n' + part.url : '')
-}
+    db.end()
+})();
 
-db.end()

@@ -1,17 +1,24 @@
-import mysql from 'mysql2/promise';
-import axios from 'axios';
-import fs from 'fs';
-import path from 'path';
-import { spawn } from 'child_process';
+const mysql = require('mysql2/promise');
+const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+
+
+const downloadDirectory = './resourceDownloader';
+
+const configFile = fs.readFileSync('config.json');
+const configJson = JSON.parse(configFile);
+const [host, user, password, database] = [configJson.mysql.host, configJson.mysql.user, configJson.mysql.password, configJson.mysql.database];
+const domain = configJson.domain;
 
 const dbConfig = {
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: 'compass_kids'
+  host,
+  user,
+  password,
+  database
 };
 
-const downloadDirectory = './CompassKidsResourceDownloader';
 
 async function downloadFile(url, filename) {
   const response = await axios.get(url, {
@@ -69,7 +76,7 @@ async function main() {
       for (const item of partList) {
         const { url } = item;
         const filename = url.substring(url.lastIndexOf('/') + 1);
-        const newUrl = url.replace('origin.example.com', 'cloud.example.com');
+        const newUrl = url.replace(domain, 'cloud.example.com');
 
         try {
           await downloadFile(newUrl, filename);
@@ -93,3 +100,4 @@ async function main() {
 }
 
 main();
+

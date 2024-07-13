@@ -3,19 +3,19 @@ const path = require('path');
 const ffmpeg = require('fluent-ffmpeg');
 const COS = require('cos-nodejs-sdk-v5');
 
-ffmpeg.setFfmpegPath(path.resolve('worm/ffmpeg/ffmpeg'));
-ffmpeg.setFfprobePath(path.resolve('worm/ffmpeg/ffprobe'));
+const configFile = fs.readFileSync('config.json');
+const configJson = JSON.parse(configFile);
+const [SecretId, SecretKey, Bucket, Region] = [configJson.COS.SecretId, configJson.COS.SecretKey, configJson.COS.Bucket, configJson.COS.Region]
+
+// ffmpeg.setFfmpegPath(path.resolve('ffmpeg/ffmpeg'));
+// ffmpeg.setFfprobePath(path.resolve('ffmpeg/ffprobe'));
 
 const cos = new COS({
-  SecretId: process.env.TENCENT_COS_SECRET_ID,
-  SecretKey: process.env.TENCENT_COS_SECRET_KEY,
+  SecretId,
+  SecretKey,
 });
 
-const bucketName = 'lqxeln8v8bow-1314265802';
-const region = 'ap-nanjing';
-
-// const videoFolder = './sideload/__files';
-const videoFolder = './static/';
+const videoFolder = 'resourceDownloader';
 
 // 获取视频的长和宽
 function getVideoSize(filePath) {
@@ -54,8 +54,8 @@ function cropVideo(inputFile, outputFile, width, height) {
 function uploadToCOS(fileName, filePath) {
   return new Promise((resolve, reject) => {
     const params = {
-      Bucket: bucketName,
-      Region: region,
+      Bucket,
+      Region,
       Key: fileName,
       Body: fs.createReadStream(filePath),
     };
@@ -84,29 +84,25 @@ function deleteLocalFile(filePath) {
 
 // 处理单个视频
 async function processVideo(fileName) {
-  const filePath = path.join(videoFolder, fileName);
+  let filePath = path.join(videoFolder, fileName);
   const { width, height } = await getVideoSize(filePath);
 
   if (width > height) {
     console.log(`Uploading '${fileName}' directly to the storage bucket.`);
-    if (!fileName.match('.')) await uploadToCOS(fileName + '.mp4', filePath);
-    else await uploadToCOS(fileName, filePath);
   } else {
     console.log(`Processing and uploading '${fileName}'.`);
-    const tempFilePath = filePath + '.temp.mp4';
-    await cropVideo(filePath, tempFilePath, width, height);
-    await uploadToCOS(fileName, tempFilePath);
-    await deleteLocalFile(tempFilePath);
+    await cropVideo(filePath, `${filePath}.cropped.mp4`, width, height);
+    filePath = `${filePath}.cropped.mp4`;
   }
-
-  await deleteLocalFile(filePath);
+  await uploadToCOS(fileName, filePath);
+  deleteLocalFile(filePath);
 }
 
 // 主函数
 async function processVideos() {
   const videoFiles = fs.readdirSync(videoFolder).filter((file) => {
     const extname = path.extname(file).toLowerCase();
-    return extname === '.mp4' || extname === '.mov' || extname == ''; // 根据需要修改支持的视频格式
+    return extname === '.mp4' || extname === '.mov'
   });
 
   for (const fileName of videoFiles) {
@@ -121,3 +117,4 @@ processVideos()
   .catch((err) => {
     console.error('Error processing videos:', err);
   });
+
