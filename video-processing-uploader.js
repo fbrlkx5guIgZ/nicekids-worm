@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
-const ffmpeg = require('fluent-ffmpeg');
+const { execFile } = require('child_process');
 const COS = require('cos-nodejs-sdk-v5');
 const runtimeConfig = require('./runtimeConfig');
 
-ffmpeg.setFfmpegPath(path.resolve('worm/ffmpeg/ffmpeg'));
-ffmpeg.setFfprobePath(path.resolve('worm/ffmpeg/ffprobe'));
+const ffmpegPath = path.resolve('worm/ffmpeg/ffmpeg');
+const ffprobePath = path.resolve('worm/ffmpeg/ffprobe');
 
 const cos = new COS({
   SecretId: runtimeConfig.COS.SecretId,
@@ -21,13 +21,11 @@ const videoFolder = './static/';
 // 获取视频的长和宽
 function getVideoSize(filePath) {
   return new Promise((resolve, reject) => {
-    ffmpeg.ffprobe(filePath, (err, metadata) => {
-      if (err) {
-        reject(err);
-      } else {
-        const { width, height } = metadata.streams[0].coded_width ? metadata.streams[0] : metadata.streams[1];
-        resolve({ width, height });
-      }
+    execFile(ffprobePath, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', filePath], (err, stdout) => {
+      if (err) return reject(err);
+      const stream = JSON.parse(stdout).streams[0];
+      if (!stream) return reject(new Error(`No video stream found in ${filePath}`));
+      resolve({ width: stream.width, height: stream.height });
     });
   });
 }
@@ -35,19 +33,12 @@ function getVideoSize(filePath) {
 // 裁剪视频
 function cropVideo(inputFile, outputFile, width, height) {
   return new Promise((resolve, reject) => {
-    ffmpeg(inputFile)
-      .setStartTime('00:00:04.5')
-      .videoFilter(`crop=iw:ih-(${height}*.05)*2,scale=${width}:-1`)
-      .on('progress', (progress) => {
-        console.log(`Processing: ${Math.round(progress.percent)}%`);
-      })
-      .on('end', () => {
-        resolve();
-      })
-      .on('error', (err) => {
-        reject(err);
-      })
-      .save(outputFile);
+    const filter = `crop=iw:ih-(${height}*.05)*2,scale=${width}:-1`;
+    const child = execFile(ffmpegPath, ['-ss', '00:00:04.5', '-i', inputFile, '-vf', filter, '-y', outputFile], (err) => {
+      if (err) return reject(err);
+      resolve();
+    });
+    child.stderr.on('data', (data) => process.stderr.write(data));
   });
 }
 
