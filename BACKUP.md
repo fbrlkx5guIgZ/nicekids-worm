@@ -20,3 +20,5 @@ Do not back up `node_modules`, downloaded caches, temporary media, FFmpeg output
 ## Automation interface
 
 Create a snapshot with `node ops/backup/export.js --output <new-directory> --config <private-config> --run-records <jsonl-file>` and validate it with `node ops/backup/verify.js --input <snapshot>`. Inputs are explicit and optional; caches and media are never scanned automatically. When a config is present, verification also requires valid JSON.
+
+`node ops/backup/restore.js --input <snapshot> --output <new-directory>` restores the verified files without running a Worm task or contacting MySQL, COS or FFmpeg.
