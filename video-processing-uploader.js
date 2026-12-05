@@ -4,8 +4,8 @@ const { execFile } = require('child_process');
 const COS = require('cos-nodejs-sdk-v5');
 const runtimeConfig = require('./runtimeConfig');
 
-const ffmpegPath = path.resolve('worm/ffmpeg/ffmpeg');
-const ffprobePath = path.resolve('worm/ffmpeg/ffprobe');
+const ffmpegPath = process.env.FFMPEG_PATH || 'ffmpeg';
+const ffprobePath = process.env.FFPROBE_PATH || 'ffprobe';
 
 const cos = new COS({
   SecretId: runtimeConfig.COS.SecretId,

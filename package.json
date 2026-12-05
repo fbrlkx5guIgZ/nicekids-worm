@@ -1,4 +1,11 @@
 {
+  "name": "nicekids-worm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check worm.js && node --check CompassKidsResourceDownloader.js && node --check cleaner.js && node --check local.js && node --check update.js && node --check video_filter.js && node --check video-processing-uploader.js && node --check runtimeConfig.js",
+    "check:config": "node -e \"const c=require('./runtimeConfig'); if(!c.mysql||!c.COS||!c.source) process.exit(1); console.log('Configuration loaded')\""
+  },
   "dependencies": {
     "axios": "^1.22.0",
     "cos-nodejs-sdk-v5": "^3.0.0",
