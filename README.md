@@ -1,5 +1,7 @@
 # NiceKids Worm
 
+历史来源、功能演进、整合基线与来源对应见 [HISTORY.md](HISTORY.md)；机器可读关系见 [history/lineage.json](history/lineage.json)。
+
 Resource localization, maintenance, and video-processing tools recovered from the Compass Kids project history.
 
 ## Requirements

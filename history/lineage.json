@@ -1,0 +1,304 @@
+{
+  "schema_version": 2,
+  "record_family": "CK-HISTORY-20261208-01",
+  "revision": 2,
+  "project_id": "CK-WORM",
+  "content_baseline": "3b346b84defa129609111dd22a341696cdfb39a5",
+  "completion": {
+    "functional_reconstruction": "complete-with-documented-exclusions",
+    "baseline_audit": "locally-verified",
+    "this_revision": "bidirectional-documentation",
+    "publication": "no-confirmed-receipt",
+    "physical_integrity": "not-proved-at-integration-time",
+    "real_restore": "not-certified"
+  },
+  "sources": [
+    {
+      "source_unit_id": "CK-SRC-006",
+      "source_label": "compass-kids-server",
+      "handling": "server、worm 与内嵌 dashboard 的可识别功能历史已分别整理到 Server、Worm、Dashboard（面板来源依据 provenance/D-002.json 的 archive-server/dashboard）；根级材料按用途判断，不整仓归入任一子项目。旧配置、证书、数据及日志私有保留或按审计排除。物理目录捕获中有 9 个不可读项，目录指纹不证明这些文件可读取；这不改变已完成的功能历史覆盖结论，也不能用来宣布原件已完整备份。",
+      "git_version_at_later_capture": {
+        "head": "c9daec33c2c433a287e24ddc5662527f6925c7dd",
+        "ref_tips": [
+          "956a449de55063f9eaca29fffc805942b66794dd",
+          "c9daec33c2c433a287e24ddc5662527f6925c7dd"
+        ],
+        "status_entry_count": 7,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "a45df1c4962a22ef0d6f2ef95c17fc6dae0bee28300e357ba5c69da97643d4ea",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 6613,
+        "bytes": 72729078,
+        "unreadable_files": 9,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "reachable-history-and-recorded-disposition",
+      "exact_history_matches": [
+        {
+          "result_commit": "3c709b130d926a934b6308dbc1761691617145d1",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "3f39cdc28f7fdeb5af60c23164a015b77d8fb636",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "788c8820a6db396ce2509462507218d23fcf738b",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "9a80bb1a81e2593d9f53a12508b83bd3dcdbda80",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "2395912cb06127a227e301256201f2a42b4ddce8",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "4a06f29c120be4e0149d665369095d668850f20d",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "d3e1e4ded8830f980850152e30ab59518d4f13a9",
+          "source_commits": [
+            "7891acf8d3f560d6eb508175015be04ee2f10a88"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "a9d220dc77e3df86a9885eed0ff9b5dde40920d3",
+          "source_commits": [
+            "37670de4571c26c971dd1c1e2020c80b9d83c428",
+            "00fdb58fb23b78e493efa439dd950a6b9ba3bde6"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "90355ca4fdea1833d6a703864f9ce5ebd04c7c93",
+          "source_commits": [
+            "c549bda1aef26be69f89a1c4d191605c5de6d33b",
+            "866cc91f95c70bf8d872cb752d6a09ee09b7e7a1"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        }
+      ],
+      "stage_matches": [],
+      "stage_confidence": "not-applicable",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    },
+    {
+      "source_unit_id": "CK-SRC-007",
+      "source_label": "nicekids-worm",
+      "handling": "旧 Worm 脚本及 Git 历史已按下载、过滤、处理和上传功能整合。temp_clone.js 的可识别能力由正式实现吸收，下载资源和真实配置不进入公开源码，原始材料保留。完整性与去向审计已完成；脚本重跑可能写外部服务，不因整理完成就允许直接执行或认定生产恢复已完成。",
+      "git_version_at_later_capture": {
+        "head": "7b9f79ff5562b5ee9c17f386ccc61d278d142421",
+        "ref_tips": [
+          "7b9f79ff5562b5ee9c17f386ccc61d278d142421"
+        ],
+        "status_entry_count": 4,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "9ff8252e56205239a52c61361122f932267a437281540062ba593a35e8de7a52",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 231,
+        "bytes": 54285705,
+        "unreadable_files": 0,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "reachable-history-and-recorded-disposition",
+      "exact_history_matches": [
+        {
+          "result_commit": "ad8a5abd4f3c72796b2ef9830e46c6da85b0aa3e",
+          "source_commits": [
+            "08103550e758701cab4ea8d1d5996ca8ea430d47"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "9f73dd45dbb6149732be1a222542e0293a0c4330",
+          "source_commits": [
+            "d5f71efb7e9655ac48327ab7732c20f1bfd76409"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "b9124fb48d6f5cb2bf9c1f67e2d285e9e17dd427",
+          "source_commits": [
+            "7b9f79ff5562b5ee9c17f386ccc61d278d142421"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        }
+      ],
+      "stage_matches": [],
+      "stage_confidence": "not-applicable",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    }
+  ],
+  "content_timeline": [
+    {
+      "ordinal": 1,
+      "commit": "3c709b130d926a934b6308dbc1761691617145d1",
+      "subject": "feat(worm): download lesson resources for offline use",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 2,
+      "commit": "3f39cdc28f7fdeb5af60c23164a015b77d8fb636",
+      "subject": "feat(worm): export lesson resources to local indexes",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 3,
+      "commit": "788c8820a6db396ce2509462507218d23fcf738b",
+      "subject": "feat(worm): remove unreferenced local resources",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 4,
+      "commit": "9a80bb1a81e2593d9f53a12508b83bd3dcdbda80",
+      "subject": "feat(worm): normalize resource database records",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 5,
+      "commit": "2395912cb06127a227e301256201f2a42b4ddce8",
+      "subject": "feat(worm): identify lesson video resources",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 6,
+      "commit": "4a06f29c120be4e0149d665369095d668850f20d",
+      "subject": "feat(worm): process and upload lesson videos",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 7,
+      "commit": "d3e1e4ded8830f980850152e30ab59518d4f13a9",
+      "subject": "feat(worm): localize the Compass Kids resource database",
+      "source_evidence": "Reconstructed-From: 7891acf8d3f560d6eb508175015be04ee2f10a88\n\nReconstruction-Kind: original-split-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 8,
+      "commit": "a9d220dc77e3df86a9885eed0ff9b5dde40920d3",
+      "subject": "feat(worm): support newly introduced lesson resources",
+      "source_evidence": "Reconstructed-From: 37670de..00fdb58\n\nReconstruction-Kind: original-grouped-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 9,
+      "commit": "90355ca4fdea1833d6a703864f9ce5ebd04c7c93",
+      "subject": "fix(worm): add missing video extensions during upload",
+      "source_evidence": "Reconstructed-From: c549bda..866cc91\n\nReconstruction-Kind: original-grouped-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 10,
+      "commit": "ad8a5abd4f3c72796b2ef9830e46c6da85b0aa3e",
+      "subject": "build(worm): package the web API localization toolchain",
+      "source_evidence": "Reconstructed-From: 08103550e758701cab4ea8d1d5996ca8ea430d47\n\nReconstruction-Kind: path-preserved-original\n\nConfidence: high"
+    },
+    {
+      "ordinal": 11,
+      "commit": "9f73dd45dbb6149732be1a222542e0293a0c4330",
+      "subject": "feat(worm): configure database ports and report video progress",
+      "source_evidence": "Reconstructed-From: d5f71efb7e9655ac48327ab7732c20f1bfd76409\n\nReconstruction-Kind: original-preserved\n\nConfidence: high"
+    },
+    {
+      "ordinal": 12,
+      "commit": "b9124fb48d6f5cb2bf9c1f67e2d285e9e17dd427",
+      "subject": "refactor(worm): move maintenance tools under utils",
+      "source_evidence": "Reconstructed-From: 7b9f79ff5562b5ee9c17f386ccc61d278d142421\n\nReconstruction-Kind: path-preserved-original\n\nConfidence: high"
+    },
+    {
+      "ordinal": 13,
+      "commit": "c956742b3f917cd59840cc8a036bb63044ebd59d",
+      "subject": "security(worm): restore the current sanitized runtime layout",
+      "source_evidence": "Reconstructed-From: 2512c7f9840449f9c7bf01e8269b19c6ed925516:worm\n\nReconstruction-Kind: path-filtered-original-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 14,
+      "commit": "89e56ead55858f36268a4fc676707d3e10aa7ab4",
+      "subject": "fix(worm): remove vulnerable and abandoned runtime dependencies",
+      "source_evidence": "Reconstructed-From: nicekids-worm-functional-v7 plus dependency audit\n\nReconstruction-Kind: inferred-functional-security-fix\n\nConfidence: high"
+    },
+    {
+      "ordinal": 15,
+      "commit": "a8e850c00195e11b87d9fd22f9e56e417bdf88e0",
+      "subject": "build(worm): support independent setup and tool discovery",
+      "source_evidence": "Reconstructed-From: self-containment audit of nicekids-worm-functional-v8\n\nReconstruction-Kind: inferred-functional-engineering-fix\n\nConfidence: high"
+    },
+    {
+      "ordinal": 16,
+      "commit": "bc7844c23cbeda132087a854f7e7d6ba4388ed34",
+      "subject": "docs(ops): define stateless recovery procedure",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 17,
+      "commit": "145676319bfdbca1742c7ce405ec8d7a795f92ee",
+      "subject": "feat(ops): export and verify private task state",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 18,
+      "commit": "cec4bc263241c2de6f93af73e84df87ea72e4191",
+      "subject": "fix(ops): verify backup checksum index",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 19,
+      "commit": "3b346b84defa129609111dd22a341696cdfb39a5",
+      "subject": "feat(ops): restore task snapshots in isolation",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    }
+  ],
+  "revision_rule": "This revision is one semantic documentation commit directly after content_baseline. The listed interim documentation objects were superseded during consolidation and are not ancestors of the current result. Later descendants may include fixes; history rewrites need an explicit old-to-new map.",
+  "superseded_interim_documentation_commits": [
+    "599201d9eacd8a54610f9bd3f214d74f6b7c77d5",
+    "c71417d351d57261b2f1c57e00cd7a26615bbe89",
+    "ef621af0324e31ea8321f28402374ee5ff9be4f4"
+  ],
+  "publication": {
+    "canonical_parent": "https://github.com/RzDy6GS9Pim3/nicekids-worm",
+    "publish_fork": "https://github.com/fbrlkx5guIgZ/nicekids-worm",
+    "fork_verified_on": "2026-12-09",
+    "receipt": "no-confirmed-publication-receipt"
+  }
+}
